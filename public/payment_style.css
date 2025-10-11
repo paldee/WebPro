@@ -1,0 +1,25 @@
+@import url("layout.css");
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  margin: 40px 0;
+}
+
+a {
+  display: block;
+  text-align: center;
+  background: var(--secondary);
+  color: var(--text);
+  width: 180px;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  background: var(--primary);
+  color: #fff;
+}

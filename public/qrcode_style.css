@@ -1,0 +1,21 @@
+@import url("layout.css");
+
+.box {
+  width: 70%;
+  margin: 50px auto;
+  text-align: center;
+  background: var(--card);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.box img {
+  width: 50%;
+  margin: 20px auto;
+  border-radius: var(--radius);
+}
+
+p {
+  color: var(--muted);
+}

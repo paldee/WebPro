@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&family=Prompt:wght@400;500;600&display=swap');
+
+:root {
+  --primary:#f38b00;
+  --secondary:#fcd46a;
+  --bg:#eef5fb;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --shadow:0 6px 18px rgba(0,0,0,.08);
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:"Prompt","Kanit",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+
+/* ====== HEADER / CATEGORY BAR ====== */
+.topbar {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+}
+
+/* ให้ container เต็มจอ */
+.cat-bar-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* แถบเมนูหมวดหมู่ */
+.cat-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ปุ่มกลับหน้าแรก */
+.home-btn {
+  background-color: #1f1f28;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 25px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.home-btn:hover {
+  background-color: #333;
+}
+
+/* กล่องรายชื่อหมวดหมู่ */
+.cat-list {
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  margin: 0;
+  padding: 12px 0;
+  background: linear-gradient(180deg, #fcd46a, #f7b85a);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+/* ลิงก์หมวดหมู่ */
+.cat-list li a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 16px;
+  font-size: 18px;
+  display: block;
+  font-weight: bold;
+  font-family: "Kanit", sans-serif;
+  transition: all 0.25s ease;
+}
+
+.cat-list li a:hover,
+.cat-list li a.active {
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+}
+
+/* ====== MENU GRID & CARD ====== */
+.menu {
+  max-width:1100px;
+  margin:40px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:24px;
+  padding:0 20px;
+}
+
+.menu-item {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.menu-info {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-info p:last-child {
+  background-color: #dfdfdf;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 4px 10px;
+  margin: 0;
+}
+
+.menu-info p:last-child {
+  font-size:15px;
+  color:#666;
+}
+
+.description {
+  color: #666;
+  font-size: 14px;
+  padding: 0 16px 10px;
+  min-height: 35px;
+}
+
+/* ====== ORDER BUTTON ====== */
+
+
+.openModal-add:hover::after {
+  background-color:#333;
+}
+
+/* ====== FLOATING CART BUTTON ====== */
+/* ====== Modal Popup (ซ่อนเริ่มต้น) ====== */
+.modal-add {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: none; /* ซ่อนเริ่มต้น */
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* เมื่อ active ให้แสดงขึ้นมา */
+.modal-add.active {
+  display: flex;
+}
+
+/* กล่องข้างใน */
+.modal-add-inner {
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  width: 350px;
+  max-height: 80vh;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-add-inner h1 {
+  margin-top: 0;
+  color: #333;
+}
+/* ====== ปุ่มใน Modal เพิ่มเมนู ====== */
+
+/* ปุ่ม + / - */
+.amount {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.amount button {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f4a300, #ffb84d);
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease-in-out;
+}
+
+.amount button:hover {
+  background: linear-gradient(135deg, #ffb84d, #f4a300);
+  transform: translateY(-2px);
+}
+
+.amount input.quantity {
+  width: 60px;
+  text-align: center;
+  font-size: 18px;
+  padding: 6px;
+  border: 2px solid #f4a300;
+  border-radius: 8px;
+  outline: none;
+  font-weight: bold;
+}
+
+/* ปุ่ม “เพิ่ม” และ “ปิด” */
+.addToCart,
+.closeModal-add {
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 20px;
+  margin: 8px 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* ปุ่มเพิ่ม */
+.addToCart {
+  background-color: #f38b00;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.addToCart:hover {
+  background-color: #ff9f1c;
+  transform: translateY(-2px);
+}
+
+/* ปุ่มปิด */
+.closeModal-add {
+  background-color: #1f1f28;
+  color: #fff;
+}
+
+.closeModal-add:hover {
+  background-color: #333;
+  transform: translateY(-2px);
+}
+
+/* ===== ปุ่มตะกร้า Floating Cart ===== */
+.takra {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 2000;
+}
+
+.cart-btn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 70px;
+  height: 70px;
+  background: #FFD166; /* เหลืองนวล */
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cart-btn:hover {
+  background: #f7b731;
+  transform: translateY(-3px);
+}
+
+.cart-icon {
+  font-size: 32px;
+  color: #333;
+  user-select: none;
+}
+
+/* ตัวเลขแสดงจำนวนในตะกร้า */
+#cart-count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #e60023;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 6px rgba(0,0,0,0.3);
+}
+
+
+/* ====== RESPONSIVE ====== */
+@media (max-width:768px){
+  .menu {grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;}
+}
+

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยอดชำระ</title>
+</head>
+<body>
+    
+    <h1>ยอดชำระ</h1>
+    <%data.forEach(i=>{ %>
+        <form action="/cashierbackordertotal/<%= i.TableID%>" method="get">
+        <button>back</button>
+        </form>
+        โต๊ะ <%= i.TableID%> <hr>
+        <%JSON.parse(i.order).forEach(j=>{ %>
+        <%j.order.forEach(k =>{%>
+            <%=k.menu%> จำนวน<%=k.quantity%> ราคา<%=k.price%> <br>
+            <%if (k.custom.length > 0){%>
+                <%(k.custom).forEach(l => {%>
+                    <p style="color: red;"><%=l.name%> <%=l.extra%></p>
+                <%})%>
+            
+            <%}%>
+        <%})%>
+        <hr> 
+        <!--บวกค่า service charge กับvatเพิ่ม-->
+        ราคา <%=j.totalprice%>
+        <% const service = j.totalprice* 10/100 
+        const vat = service * 7/100 
+        const total = service + vat + j.totalprice%> 
+        <p>ค่าบริการ 10%: <%=service %> </p>
+        <p>ภาษี 7%: <%= vat %> </p>
+        <p>รวมทั้งสิ้น: <%= total %> </p>
+        <form action="/cashorcreadit">
+            <input type="hidden" value="<%= i.TableID%>" name="tableid">
+            <input type="hidden" value="<%=total%>" name="amount">
+            <input type="radio" name="method" id="method" value="เงินสด">เงินสด
+            <input type="radio" name="method" id="method" value="บัตรเครดิต">บัตรเครดิต
+            <button>ดำเนินการชำระเงิน</button>
+        </form>
+        
+        <%})%> 
+        
+        <%})%>
+
+         
+    
+</body>
+</html>

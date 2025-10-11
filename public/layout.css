@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&family=Prompt:wght@400;500;600&display=swap');
+
+:root {
+  --primary:#f38b00;
+  --secondary:#fcd46a;
+  --bg:#eef5fb;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --shadow:0 6px 18px rgba(0,0,0,.08);
+  --radius:16px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Prompt","Kanit",sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== HEADER ===== */
+.cat-bar {
+  background: linear-gradient(180deg, var(--secondary), var(--primary));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  box-shadow: var(--shadow);
+}
+
+.cat-bar a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.cat-bar a:hover {
+  background-color: rgba(255,255,255,0.6);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  margin-top: 30px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.welcome {font-family: "Itim", cursive;}
+.bg {background:linear-gradient(180deg,#d5f8ff, #fff7d9, #d5f8ff,#fff7d9);background-size: 400% 400%;width: 100%;height: 100vh;animation: animate-bg 10s ease infinite;display:grid;place-items:center;height:100vh;text-align:center;}
+.welcome-box h1, .welcome-box p {background-image: linear-gradient(45deg, #222222, #52526d, #9797b5, #52526d, #222222);background-size: 200%;background-clip: text;-webkit-background-clip: text;color: transparent;animation: animate-gradient 5s linear infinite;}
+.welcome-box h1 {font-size: 3em;font-weight: 567;padding-bottom: 5px;}
+.welcome-box p {font-size: 2.5em;}
+.welcome-img {height: 60vh;}
+@keyframes animate-bg {0%{background-position: 50% 0;}50%{background-position: 50% 100%;}100%{background-position: 50% 0;}}
+@keyframes animate-gradient {to {background-position: 200%;}}
+

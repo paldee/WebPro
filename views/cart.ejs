@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="/cart_style.css">
+</head>
+
+<body data-table-id="<%= tableId %>">
+    <a href="/category/1" class="back-btn">กลับ</a>
+    <div class="menu-list">
+    <h1>รายการสั่ง</h1>
+        <table class="cart-table">
+    <tr>
+        <th>ชื่อรายการอาหาร</th>
+        <th>ราคาต่อชิ้น</th>
+        <th>จำนวน</th>
+        <th>ราคารวม (บาท)</th>
+        <th>ลบ</th>
+    </tr>
+
+    <% cart.forEach((item) => { %>
+    <tr id="<%= item.CartID %>">
+        <td class="food-info">
+        <p class="itemName"><%= item.Name %></p>
+        <% if (item.option !== null) { %>
+        <p class="option">› <%= item.option.description %> +<%= item.option.extraPrice %> บาท</p>
+        <% } %>
+        <% if (item.addon !== null) { %>
+        <% item.addon.description.forEach((des, index) => { %>
+            <p class="addon">+ <%= des %> +<%= item.addon.extraPrice[index] %> บาท</p>
+        <% }) %>
+        <% } %>
+        </td>
+
+        <!-- 🆕 ราคาต่อชิ้น -->
+        <td class="unit-price">
+        <span class="unitPrice"><%= item.Price %></span>
+        </td>
+
+        <td class="qty-col">
+        <div class="editqty">
+            <button class="decrease-qty">−</button>
+            <input type="hidden" class="cartID" value="<%= item.CartID %>">
+            <input type="hidden" class="price" value="<%= item.Price %>">
+            <input type="text" class="new-qty" value="<%= item.quantity %>">
+            <button class="increase-qty">+</button>
+        </div>
+        </td>
+
+        <td class="price-col">
+        <span class="totalPrice"><%= item.totalPrice %></span>
+        </td>
+
+        <td class="delete-col">
+        <div class="deleteMenu">
+            <input type="hidden" class="deleteCartID" value="<%= item.CartID %>">
+            <button class="deleteBtn">ลบ</button>
+        </div>
+        </td>
+    </tr>
+    <% }) %>
+    </table>
+
+    </div>
+
+    <div class="buttonAction">
+        <!-- <a id="order-menu">สั่งอาหาร</a>
+        <a id="view-menu" href="">ดูรายการอาหาร</a> -->
+        <button id="order-menu">สั่งอาหาร</button>
+        <button id="view-menu">ดูรายการอาหาร</button>
+    </div>
+    <div class="confirm-modal">
+    <div class="confirm-modal-inner">
+        <h1>ยืนยันการสั่งอาหาร</h1>
+        <a href="/confirm/?TableID=<%=tableId%>" class="confirmBtn">ยืนยัน</a>
+        <a href="#" class="cancleBtn">ยกเลิก</a>
+    </div>
+    </div>
+    <script src="/cart_script.js"></script>
+</body >
+
+</html>

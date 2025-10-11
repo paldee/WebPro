@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>รับรายการอาหาร</title>
+  <meta http-equiv="refresh" content="5">
+  <style>
+    :root{
+      --bg:#f7f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+      --primary:#0ea5e9; --success:#10b981; --warn:#f59e0b; --danger:#ef4444;
+      --shadow:0 6px 18px rgba(2,6,23,.08); --radius:16px; --gap:18px;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,"Noto Sans Thai",sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+    .container{max-width:1200px;margin-inline:auto;padding:28px 18px 40px}
+    .page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .page-title{font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:.2px}
+    .legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .legend .dot{width:10px;height:10px;border-radius:999px;display:inline-block;margin-right:6px}
+    .dot-new{background:var(--warn)} .dot-doing{background:var(--primary)} .dot-done{background:var(--success)}
+    .orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap);margin-top:10px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+    .card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(2,6,23,.12);border-cwwwwwwwolor:#dbe3ee}
+    .card__head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--border);padding-bottom:10px;margin-bottom:10px}
+    .id{font-weight:800;font-size:18px}
+    .meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+    .badge{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;letter-spacing:.2px;white-space:nowrap}
+    .badge--new{background:#fff7ed;color:#b45309;border:1px solid #fcd34d}
+    .badge--doing{background:#eef6ff;color:#075985;border:1px solid #93c5fd}
+    .badge--done{background:#ecfdf5;color:#065f46;border:1px solid #86efac}
+    .badge--ghost{background:#f8fafc;color:#334155;border:1px solid #e2e8f0}
+    .items{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}
+    .item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fafbfc}
+    .item__name{font-weight:700}
+    .item__custom{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .chip{padding:4px 8px;border-radius:999px;font-size:12px;border:1px solid #f8d3d3;background:#fff1f2;color:#be123c}
+    .card__actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .btn{appearance:none;border:1px solid transparent;background:var(--text);color:#fff;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;transition:transform .12s,opacity .12s,box-shadow .12s,background .12s,border-color .12s;box-shadow:0 4px 10px rgba(2,6,23,.08)}
+    .btn:active{transform:translateY(1px)}
+    .btn--doing{background:var(--primary)} .btn--doing:hover{opacity:.95}
+    .btn--done{background:var(--success)} .btn--done:hover{opacity:.95}
+    .btn--ghost{background:#fff;color:var(--text);border-color:var(--border)}
+    .muted{color:var(--muted)} .small{font-size:12px} .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .card.is-new{border-color:#facc15;box-shadow:0 10px 22px rgba(234,179,8,.15)}
+    .empty{padding:16px;border:1px dashed var(--border);background:#fff;border-radius:12px;color:var(--muted)}
+    @media (max-width:420px){.card{padding:14px}.page-head{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-head" aria-label="ส่วนหัวคิวรายการอาหาร">
+      <div>
+        <div class="page-title">รายการอาหาร</div>
+      </div>
+      <div class="legend small" aria-label="คำอธิบายสีสถานะ">
+        <span class="dot dot-new"></span> ใหม่
+        <span class="dot dot-doing" style="margin-left:12px"></span> กำลังทำ
+        <span class="dot dot-done" style="margin-left:12px"></span> เสิร์ฟแล้ว
+      </div>
+    </header>
+
+    <h2>คิวปัจจุบัน</h2>
+
+    <section class="orders">
+      <% if (Array.isArray(data) && data.length) { %>
+        <% data.forEach((order) => { %>
+          <%
+            const status = order.OrderStatus || '';
+            const isNew  = status === 'ใหม่';
+            const orderId = order.OrderID ?? '-';
+            const tableId = order.TableID ?? '-';
+            const orderTime = order.OrderTime ?? '-';
+            let raw = order.detail ?? order.detai ?? '[]';
+            let details = [];
+            try { details = JSON.parse(raw || '[]'); } catch(e) {}
+          %>
+
+          <article class="card <%= isNew ? 'is-new' : '' %>">
+            <div class="card__head">
+              <div>
+                <div class="id">Order #<%= orderId %></div>
+                <div class="meta">
+                  <span>โต๊ะ <strong><%= tableId %></strong></span>
+                  <span>เวลา <%= orderTime %></span>
+                  <% if (details?.length) { %><span><%= details.length %> รายการ</span><% } %>
+                </div>
+              </div>
+
+              <div>
+                <% if (status === 'ใหม่') { %>
+                  <span class="badge badge--new">ใหม่</span>
+                <% } else if (status === 'กำลังทำ') { %>
+                  <span class="badge badge--doing">กำลังทำ</span>
+                <% } else if (status === 'เสิร์ฟแล้ว') { %>
+                  <span class="badge badge--done">เสิร์ฟแล้ว</span>
+                <% } else { %>
+                  <span class="badge badge--ghost"><%= status || 'ไม่ทราบสถานะ' %></span>
+                <% } %>
+              </div>
+            </div>
+
+            <div class="items">
+              <% details.forEach((it, idx) => { %>
+                <div class="item">
+                  <div>
+                    <div class="item__name"><%= it?.Menuname ?? 'รายการไม่มีชื่อ' %><span class="muted" style="font-weight: 500;">&times;<%= it?.Quantity ?? 1 %></span></div>
+                    <% if (Array.isArray(it?.custom) && it.custom.length > 0) { %>
+                      <div class="item__custom">
+                        <% it.custom.forEach((c) => { %>
+                          <span class="chip"><%= c %></span>
+                        <% }) %>
+                      </div>
+                    <% } %>
+                  </div>
+                  <div class="muted small">#<%= idx + 1 %></div>
+                </div>
+              <% }) %>
+              <% if (!details.length) { %>
+                <div class="empty small">ออเดอร์นี้ยังไม่มีรายการอาหาร</div>
+              <% } %>
+            </div>
+
+            <!-- ปุ่มอัปเดตสถานะ -->
+            <div class="card__actions" role="group" aria-label="ปุ่มอัปเดตสถานะ">
+              <% if (status === 'ใหม่') { %>
+
+                <form action="/getstatusondoing" method="get">
+                  <input type="hidden" name="id" value="<%= orderId %>" />
+                  <button class="btn btn--doing" type="submit">กำลังทำ</button>
+                </form>
+              <% } else if (status === 'กำลังทำ') { %>
+                <!-- แสดงเฉพาะปุ่ม "เสิร์ฟแล้ว" -->
+                <form action="/getstatusdone" method="get" onsubmit="return confirmServe(this)">
+                  <input type="hidden" name="id" value="<%= orderId %>" />
+                  <button class="btn btn--done" type="submit">เสิร์ฟแล้ว</button>
+                </form>
+              <% } else if (status === 'เสิร์ฟแล้ว') { %>
+                <div class="muted small">✅ ออเดอร์เสิร์ฟแล้ว</div>
+              <% } %>
+            </div>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <div class="empty">ยังไม่มีคิวในขณะนี้</div>
+      <% } %>
+    </section>
+  </div>
+
+  <script>
+    function confirmServe(form) {
+      return confirm("คุณแน่ใจหรือไม่ว่าต้องการเปลี่ยนสถานะเป็น 'เสิร์ฟแล้ว' ?");
+    }
+  </script>
+</body>
+</html>

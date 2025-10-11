@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qr Code</title>
+    <link rel="stylesheet" href="/qrcode_style.css">
+    <style>
+        .total-amount {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #28a745;
+            margin: 15px 0;
+        }
+        .countdown {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 15px;
+        }
+        .confirm-btn {
+            margin-top: 20px; padding: 12px 24px; font-size: 1.2em;
+            background-color: #28a745; color: white; border: none;
+            border-radius: 8px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>สแกนเพื่อชำระเงิน</h1>
+        <div class="total-amount">฿<%= totalAmount %></div>
+        <img src="/รูป/qr.png">
+        <div class="countdown" id="countdown-timer"></div>
+        <% if (role == 'cashier') { %>
+            <p>แสดง QR Code นี้ให้ลูกค้า</p>
+            <form action="/cashorcreadit" method="get">
+                <input type="hidden" name="tableid" value="<%= tableId %>">
+                <input type="hidden" name="amount" value="<%= totalAmount %>">
+                <input type="hidden" name="method" value="QR">
+                <button type="submit" class="confirm-btn">ยืนยันการชำระเงิน</button>
+            </form>
+        <% } else { %>
+            <p>กรุณาชำระเงินภายในเวลาที่กำหนด</p>
+        <% } %>
+    </div>
+    <script>
+        const timerElement = document.getElementById('countdown-timer');
+        let timeLeft = 10; // กำหนดเวลาเริ่มต้น (วินาที)
+
+        // สร้างฟังก์ชันสำหรับนับถอยหลัง
+        const countdown = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(countdown); // หยุดนับเมื่อเวลาหมด
+                timerElement.textContent = 'หมดเวลาแล้ว';
+
+                // ถ้าเป็นลูกค้า ให้ redirect เพื่อยืนยันการจ่ายเงิน
+                <% if (role === 'customer') { %>
+                    window.location.href = `/thank?TableID=<%= tableId %>`;
+                <% } %>
+            } else {
+                timerElement.textContent = `ระบบจะยืนยันการชำระเงินใน ${timeLeft} วินาที`;
+            }
+            timeLeft -= 1;
+        }, 1000); // ทำงานทุกๆ 1 วินาที
+
+        // แสดงเวลาเริ่มต้นทันที ไม่ต้องรอ 1 วินาทีแรก
+        timerElement.textContent = `ระบบจะยืนยันการชำระเงินใน ${timeLeft} วินาที`;
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<nav class="cat-bar">
+  <div class="table-info">
+    <span class="welcome-text">🍽️ ยินดีต้อนรับโต๊ะ <%= table ? table : '-' %></span>
+  </div>
+  <ul class="cat-list">
+    <% cat_data.forEach((item)=> { %>
+      <li><a href="/category/<%= item.CategoryID %>/<%= table %>" class="cat-name">
+        <%= item.CategoryName %>
+      </a></li>
+    <% }) %>
+  </ul>
+</nav>

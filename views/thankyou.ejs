@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขอบคุณที่ใช้บริการ</title>
+    <link rel="stylesheet" href="/layout.css">
+    <link rel="stylesheet" href="/thankyou_style.css">
+</head>
+<body>
+  <div class="thankyou-container">
+    <h1>🙏 ขอบคุณที่ใช้บริการของเรา!</h1>
+    <% if (locals.paymentMethod === 'cashier') { %>
+        <p class="instruction">กรุณาเดินไปชำระเงินที่เคาน์เตอร์แคชเชียร์</p>
+    <% } %>
+    <% if (!locals.paymentSuccess && locals.paymentMethod !== 'cashier') { %>
+        <a href="/" class="home-btn">กลับสู่หน้าหลัก</a>
+    <% } %>
+  </div>
+  <!-- เอากลับไปหน้าเเรกให้ด้วย ถ้าเป็นชำระเงินเเล้วอะนะ -->
+  <script>
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 5000);
+    </script>
+</body>
+</html>

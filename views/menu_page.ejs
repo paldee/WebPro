@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="stylesheet" href="/menu_page_style.css">
+</head>
+
+<body>
+    <%- include("header") %>
+        <div class="menu">
+            <% menu_data.forEach((menu)=> { %>
+                <a class="openModal-add">
+                    <div class="menu-item">
+                        <img src="/<%= menu.Image %>" alt="<%= menu.Name%>">
+                        <div class="menu-info">
+                            <p>
+                                <%= menu.Name %>
+                            </p>
+                            <p>
+                                <%= menu.Price %> บาท
+                            </p>
+                        </div>
+                        <p class="description">
+                            <%= menu.Description %>
+                        </p>
+                    </div>
+                </a>
+                <div class="modal-add">
+                        <div class="modal-add-inner">
+                            <h1> <%= menu.Name %></h1>
+                            <input type="hidden" value="<%= menu.MenuItemID %>" name="menu_id" class="menu_id">
+                            <input type="hidden" value="<%= menu.Name %>" id="menuName">
+                            <% custom_data.forEach((custom) => { %>
+                                <% if (custom.MenuItemID == menu.MenuItemID){ %>
+                                    <% if (custom.IsRequired == 1) { %>
+                                        <p><input type="radio" name="<%= menu.Name %>" value="<%= custom.CustomizationID %>"><%= custom.Description %> +<%= custom.ExtraPrice %> บาท</p>
+                                    <% } else {%>
+                                        <p><input type="checkbox" name="<%= menu.Name %>" value="<%= custom.CustomizationID %>"><%= custom.Description %> +<%= custom.ExtraPrice %> บาท</p>
+                                    <% } %>
+                                <% } %>
+                            <% }); %>
+                            <div class="amount">
+                                <button class="decrement-btn" type="button">-</button>
+                                <input type="text" value="1" class="quantity" name="quantity">
+                                <button class="increment-btn" type="button">+</button>
+                            </div>
+                            <!-- <a href="/addToCart/<%= menu.MenuItemID %>" class="addToCart" >Add</a> -->
+                            <button class="addToCart" type="button" >เพิ่ม</button>
+                            <button class="closeModal-add" type="button">ปิด</button>
+                            <!-- <a href="" class="closeModal-add">Close Modal</a> -->
+                        </div>
+                </div>
+            <% }) %>
+        </div>
+        
+        <%- include('footer')%>
+            <script src="/menu_page_script.js">
+            </script>
+</body>
+
+</html>

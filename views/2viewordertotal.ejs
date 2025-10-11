@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยอดชำระ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');        
+        body {background-color: #f4f7f9;margin: 20px;color: #333;font-family: "kanit", sans-serif;font-size: 1rem;}
+        .container {
+            max-width: 80%;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        h1 {
+            text-align: center;
+            margin: 0 0 20px;
+        }
+        h2 {
+            text-align: center;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .table-order {
+            padding: 15px 30px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .menu-item , .charge, .customization {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+            line-height: 1.5;
+            font-size: 1.3em;
+        }
+        .customization {
+            color: #f08a24;
+            font-size: 1.2em;
+            margin-left: 1.2em;
+        }
+
+        .amount {
+            font-weight: 500;
+            font-size: 1em;
+            text-align: right; 
+        }
+
+        .total-price {
+            font-weight: 500;
+            margin-top: 10px;
+            border-top: 2px dashed #ddd;
+            padding-top: 5px;
+            font-size: 1.4em;
+            display: flex;
+            justify-content: space-between;
+            color: #26c076;
+        }
+
+        .back-button {position: absolute;top: 10px;left: 15px;background: none;border: none;font-size: 3.4em;font-weight: bold;color: #777;}
+        .checkout-button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 12px;
+            background-color: #4a90e2;
+            color: #fff;
+            box-shadow: 0 4px 15px#2730388a;
+            font-weight: 500;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.4em;
+            font-family: "kanit", sans-serif;
+        }
+        .payment-options {
+            margin: 15px;
+            font-size: 1.4em;
+            display: flex;
+            justify-content: center;
+            gap: 40px
+        }
+        .payment-options label {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+        }
+
+        .payment-options input[type="radio"] {
+            transform: scale(2);
+            accent-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <% data.forEach(i => { %>
+        <form action="/casheirbackorder/<%= i.TableID%>/<%= role %>" method="get">
+            <button class="back-button">⬅</button>
+        </form>
+
+        <h1>ยอดชำระ</h1>
+        <h2>โต๊ะ <%= i.TableID %></h2>
+        
+        <div class="table-order">    
+            <% JSON.parse(i.order).forEach(j => { %>
+                <% j.order.forEach(k => { %>
+                    <div class="menu-item">
+                        <span>
+                            <%= k.menu %> x <%= k.quantity %>
+                        </span>
+                        <span class="amount">
+                            ฿ <%= k.price * k.quantity %>
+                        </span>
+                    </div>
+                    <% if (k.custom && k.custom.length > 0) { %>
+                        <% k.custom.forEach(l => { %>
+                            <div class="customization">
+                                * <%= l.name %> 
+                                <span class="amount">
+                                    ฿ <%= l.extra %>
+                                </span>
+                            </div>
+                        <% }) %>
+                    <% } %>
+                <% }) %>
+
+                <!--บวกค่า service charge กับvatเพิ่ม-->
+                <% const service = j.totalprice * 0.10; %>
+                <% const vat = (j.totalprice + service) * 0.07; %>
+
+                <div class="charge">
+                    <span>ค่าบริการ 10%:</span> 
+                    <span class="amount">+ ฿ <%= service.toFixed(2) %></span> 
+                </div>
+
+                <div class="charge">
+                    <span>ภาษี 7%:</span>
+                    <span class="amount">+ ฿ <%= vat.toFixed(2) %></span> 
+                </div>
+
+                <p class="total-price">ยอดสุทธิ:
+                    <span style="float: right;">
+                            ฿ <%= (j.totalprice + service + vat).toFixed(2) %>
+                    </span>
+                </p>
+            <%})%> 
+        </div>
+        <!--ใส่เงื่อนไขว่าต้องเลือกอย่างใดอย่างนึงหน่อย ไม่เลือกไม่ได้-->
+        <form action="/choosepaymentmethod" method="get">
+            <input type="hidden" value="<%= i.TableID %>" name="id">
+            <input type="hidden" value="<%= role %>" name="role"> <div class="payment-options"></div>
+            <div class="payment-options">
+                <label>
+                    <input type="radio" value="QR" name="method" required> QR
+                </label>
+                <label>
+                    <input type="radio" value="cashier" name="method" required> ชำระที่เเคชเชียร์
+                </label>
+            </div>
+            <button class="checkout-button">ชำระเงิน</button>
+        </form>
+    </div>
+    <%})%>
+</body>
+</html>
