@@ -83,92 +83,63 @@ document.querySelectorAll('.deleteBtn').forEach((btn) => {
 });
 
 
-//เปิด modal
-document.querySelectorAll('.editOptionBtn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-        // editOptionModal[index].classList.add('open');
-        const editMenu = e.target.closest('.editMenu');
-        const editModal = editMenu.querySelector('.editModal');
-        editModal.classList.add('open');
-    });
+// เปิด modal
+document.querySelectorAll('.editOptionBtn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const editMenu = e.target.closest('.editMenu');
+    const modal = editMenu.querySelector('.editModal');
+    modal.classList.add('open');
+  });
 });
-//ปิด modal
-document.querySelectorAll('.closeModalBtn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-        // editOptionModal[index].classList.add('open');
-        const editMenu = e.target.closest('.editMenu');
-        const editModal = editMenu.querySelector('.editModal');
-        editModal.classList.remove('open');
-    });
+
+// ปิด modal
+document.querySelectorAll('.closeModalBtn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const modal = e.target.closest('.editModal');
+    modal.classList.remove('open');
+  });
 });
-//บันทึกการเปลี่ยนแปลง
-document.querySelectorAll('.saveEditBtn').forEach((btn) => {
-    btn.addEventListener('click', async (e) => {
-        const editMenu = e.target.closest('.editMenu');
-        const editCartID = parseInt(editMenu.querySelector('.editCartID').value);
 
-        const checked = editMenu.querySelectorAll('input[type=checkbox]:checked');
-        const checkedValue = Array.from(checked).map(cb => parseInt(cb.value));
+// บันทึกการแก้ไขเมนู
+document.querySelectorAll('.saveEditBtn').forEach(btn => {
+  btn.addEventListener('click', async e => {
+    const editMenu = e.target.closest('.editMenu');
+    const editCartID = parseInt(editMenu.querySelector('.editCartID').value);
 
-        const radios = editMenu.querySelectorAll('input[type=radio]');
+    const radios = editMenu.querySelectorAll('input[type=radio]');
+    const checkboxes = editMenu.querySelectorAll('input[type=checkbox]:checked');
+    const selectedRadio = Array.from(radios).find(r => r.checked);
+    const selectedValue = selectedRadio ? parseInt(selectedRadio.value) : null;
+    const checkedValue = Array.from(checkboxes).map(cb => parseInt(cb.value));
 
-        let selectedValue = null;
-        if (radios.length > 0) {
-            const selectedRadio = editMenu.querySelector('input[type=radio]:checked');
-            if (!selectedRadio) {
-                alert('กรุณาเลือกตัวเลือก 1 อย่าง');
-                return;
-            }
-            selectedValue = parseInt(selectedRadio.value);
+    try {
+      const res = await fetch('/customizeOption');
+      const customization = await res.json();
+      let option = null, addOn = null;
+
+      customization.forEach(cus => {
+        if (selectedValue === cus.CustomizationID)
+          option = { description: cus.Description, extraPrice: cus.ExtraPrice };
+        if (checkedValue.includes(cus.CustomizationID)) {
+          if (!addOn) addOn = { description: [], extraPrice: [] };
+          addOn.description.push(cus.Description);
+          addOn.extraPrice.push(cus.ExtraPrice);
         }
+      });
 
-        console.log('radio :', selectedValue);
-        console.log('checked :', checkedValue);
+      const updateRes = await fetch('/editOption', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ editCartID, optionEdit: option, addOnEdit: addOn })
+      });
 
-        let option = null;
-        let addOn = null;
-        let addOnDescription = [];
-        let addOnExtra = [];
-
-        try{
-            // ดึง custom จาก db
-            const res1 = await fetch('/customizeOption');
-            const customizeOption = await res1.json();
-
-            customization.forEach((cus) => {
-                //radio (option)
-                if(selectedValue && selectedValue == cus.CustomizationID) {
-                    option = {description : cus.Description, extraPrice : cus.ExtraPrice};
-                }
-
-                //checkbox (addon)
-                if(checkedValue.includes(cus.CustomizationID)) {
-                    addOnDescription.push(cus.Description);
-                    addOnExtra.push(cus.ExtraPrice);
-                    addOn = {description : addOnDescription, extraPrice : addOnExtra};
-                }
-            });
-
-            const res2 = await fetch('/editOption', {
-                method : 'POST',
-                headers : {'Content-Type': 'application/json'},
-                body : JSON.stringify({
-                    editCartID : editCartID,
-                    optionEdit : option,
-                    addOnEdit : addOn
-                })
-            });
-            const result = await res2.json();
-            if (result.success) {
-                location.reload(); // รีเฟรช cart เพื่อให้เห็นค่าที่อัปเดต
-        }
-            console.log('Server', result);
-
-            e.target.closest('.editModal').classList.remove('open');
-        }catch (err){
-            console.error('Error:',err);
-        }
-    });
+      const result = await updateRes.json();
+      if (result.success) location.reload();
+    } catch (err) {
+      console.error('Error:', err);
+    }
+  });
 });
 
 //confirm modal (modal ที่ยืนยันว่าจะสั่งอาหารไหม)
@@ -214,4 +185,25 @@ document.getElementById('view-menu').addEventListener('click', async () => {
     }catch (err) {
         console.error(err);
     }
+});
+
+document.addEventListener("change", (e) => {
+  const input = e.target;
+
+  // radio
+  if (input.type === "radio") {
+    const groupName = input.name;
+    document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+      const label = r.closest(".option-radio");
+      if (label) label.classList.remove("active");
+    });
+    const label = input.closest(".option-radio");
+    if (label) label.classList.add("active");
+  }
+
+  // checkbox
+  if (input.type === "checkbox") {
+    const label = input.closest(".option-check");
+    if (label) label.classList.toggle("active", input.checked);
+  }
 });

@@ -7,8 +7,22 @@
     <link rel="stylesheet" href="/doing_style.css">
 </head>
 <body>
-    <h1>กำลังทำ</h1>
+  <h1 id="doing-text">จัดเตรียมรายการอาหาร <span id="emoji">🍳</span></h1>
+
+  <div class="btn-group">
     <a href="/category/1">สั่งอาหารเพิ่ม</a>
     <a href="/getmoney/<%= tableId %>/customer">ดูรายการอาหาร</a>
+  </div>
+
+  <script>
+    const emojis = ["🍲", "🥩", "🥬", "🍤", "🔥", "🍜", "🫕", "🥢", "😋", "♨️"];
+    let index = 0;
+    const emojiEl = document.getElementById("emoji");
+
+    setInterval(() => {
+      index = (index + 1) % emojis.length;
+      emojiEl.textContent = emojis[index];
+    }, 1500);
+  </script>
 </body>
 </html>

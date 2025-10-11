@@ -20,7 +20,7 @@ body {
   background:var(--bg);
 }
 
-/* ====== HEADER / CATEGORY BAR ====== */
+/* ====== HEADER/CATEGORY BAR ====== */
 .topbar {
   background: linear-gradient(90deg, var(--primary), var(--secondary));
   position: sticky;
@@ -61,36 +61,68 @@ body {
 }
 
 /* กล่องรายชื่อหมวดหมู่ */
+/* ====== CATEGORY BAR ====== */
+.cat-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #fcd46a, #f7b85a); /* 🔸 แถบส้มเต็มจอ */
+  box-shadow: var(--shadow);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 10px 0;
+  overflow: hidden;
+}
+
+/* กล่องรายการหมวดหมู่ */
 .cat-list {
   list-style: none;
   display: flex;
-  justify-content: space-around;
-  align-items: center;
-  flex-wrap: wrap;
-  width: 100%;
+  justify-content: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+  gap: 14px;
+  padding: 10px 24px;
   margin: 0;
-  padding: 12px 0;
-  background: linear-gradient(180deg, #fcd46a, #f7b85a);
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+  width: 100%;
 }
 
-/* ลิงก์หมวดหมู่ */
+
+.cat-list::-webkit-scrollbar {
+  height: 6px;
+}
+.cat-list::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.cat-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.cat-list li {
+  flex: 0 0 auto;
+}
+
 .cat-list li a {
   color: var(--text);
   text-decoration: none;
-  padding: 10px 16px;
-  font-size: 18px;
-  display: block;
-  font-weight: bold;
+  background: #fff8e7; 
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 17px; 
   font-family: "Kanit", sans-serif;
   transition: all 0.25s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 .cat-list li a:hover,
 .cat-list li a.active {
-  background-color: rgba(255, 255, 255, 0.6);
-  border-radius: 20px;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(243, 139, 0, 0.3);
 }
 
 /* ====== MENU GRID & CARD ====== */
@@ -197,9 +229,87 @@ body {
   margin-top: 0;
   color: #333;
 }
-/* ====== ปุ่มใน Modal เพิ่มเมนู ====== */
 
-/* ปุ่ม + / - */
+/* ====== OPTION CARDS ====== */
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.option-card {
+  display: block;
+  position: relative;
+  border: 1.8px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 9px 13px;      /* 🔸 padding นุ่มนวลไม่แน่น */
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+
+.option-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(243, 139, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.option-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Prompt", sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.option-text {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1f1f1f;
+}
+
+.option-price {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.option-card input:checked ~ .option-content {
+  background: #f38b00;
+  color: #fff;
+  padding: 8px 12px;
+  margin: -10px -15px; 
+  border-radius: 10px;
+}
+
+.option-card input:checked ~ .option-content {
+  border-radius: 8px;
+}
+
+.option-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.option-text {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.option-price {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
 .amount {
   display: flex;
   justify-content: center;
@@ -289,7 +399,7 @@ body {
   align-items: center;
   width: 70px;
   height: 70px;
-  background: #FFD166; /* เหลืองนวล */
+  background: #FFD166;
   border-radius: 50%;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   text-decoration: none;
@@ -327,8 +437,18 @@ body {
 }
 
 
-/* ====== RESPONSIVE ====== */
-@media (max-width:768px){
+/* response */
+@media (max-width:900){
   .menu {grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;}
-}
+  .cat-list {
+    justify-content: flex-start;
+    overflow-x: auto; 
+    padding: 10px 12px;
+    max-width: 100%;
+  }
 
+  .cat-list li a {
+    font-size: 16px;  
+    padding: 9px 18px;
+  }
+}

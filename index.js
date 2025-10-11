@@ -25,9 +25,13 @@ app.use(session({
 }));
 
 //เริ่มต้นที่หน้า Welcome
-app.get("/", (req, res) => {
-    const tableId = 1; // กำหนด TableID ที่ต้องการ 
+app.get("/welcome/:tableId", (req, res) => {
+    const tableId = req.params.tableId; 
     res.render("welcome", { tableId: tableId });
+})
+
+app.get('/', (req, res) => {
+    res.redirect('/welcome/1');
 });
 
 app.get('/category/:id/:TableId', (req, res) => {
@@ -719,13 +723,11 @@ app.get('/timeforpay/:id/:role', function (req, res) {
 })
 
 app.get('/casheirbackorder/:id/:role', function (req, res) {
-    const id = req.params.id
+    const {id,role} = req.params;
     // console.log(id)
     res.redirect(`/getmoney/${id}/${role}`)
 })
 
-// ไปqr
-// ในไฟล์ index.js
 
 // ไปqr (เวอร์ชันอัปเดตสำหรับทุกคน)
 app.get('/qrcode/:id/:role', (req, res) => {

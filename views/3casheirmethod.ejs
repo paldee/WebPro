@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ยอดชำระ</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');        
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
         body {background-color: #fff;margin: 0;color: #333;font-family: "kanit", sans-serif;font-size: 1rem;display: flex;
             justify-content: center;
             align-items: stretch;
@@ -22,8 +22,8 @@
             padding: 40px;
             border: 3px solid #19183B;
             display: flex;
-            flex-direction: column; 
-
+            flex-direction: column;
+            box-sizing: border-box; 
         }
         .paymant-section {
             background:linear-gradient(180deg, #1e1e1e, #3a3a3a);
@@ -49,6 +49,8 @@
             padding: 0;
             flex-grow: 1;
             overflow-y: auto;
+            max-height: calc(100vh - 350px); 
+            margin-bottom: 10px;
         }
         .menu-item , .charge, .customization {
             display: flex;
@@ -66,7 +68,7 @@
         .amount {
             font-weight: 500;
             font-size: 1em;
-            text-align: right; 
+            text-align: right;
         }
 
         .total-price {
@@ -80,41 +82,57 @@
             color: #26c076;
         }
         .checkout-button, .payment-button, .print-button {
-            margin-top: auto;
             width: 100%;
-            padding: 12px;
-            background-color: #4a90e2;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #ff8c00, #ffa733);
             color: #fff;
-            box-shadow: 0 4px 15px#2730388a;
-            font-weight: 500;
+            box-shadow: 0 3px 8px rgba(255, 140, 0, 0.3);
+            font-weight: 600;
             border: none;
-            border-radius: 5px;
+            border-radius: 10px;
             font-size: 1.6em;
             font-family: "kanit", sans-serif;
+            margin-top: 20px;
+            transition: all 0.25s ease;
         }
 
+        .checkout-button:hover {
+            background: linear-gradient(135deg, #e67e00, #ff8c00);
+            transform: translateY(-2px);
+        }
+        
         .payment-button {
-            background-color: #4aa5e2;
             margin-top: 20px;
             padding: 20px;
             border-radius: 20px;
             font-family: "kanit", sans-serif;
         }
 
+        .payment-button:hover {
+            transform: translateY(-2px);
+        }
+
         .print-button {
+            background: linear-gradient(135deg, #5100ff, #333aff);
+            box-shadow: 0 3px 8px rgba(0, 89, 255, 0.3);
             margin-top: auto;
             width: 80%;
             padding: 15px 0;
-            background-color: #6a5acd;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
         }
 
+        .print-button:hover {
+            background: linear-gradient(135deg, #3a00b7, #262cc2);
+            transform: translateY(-2px);
+        }
+
         .focused {
-            background-color: #26c076;
+            background: linear-gradient(135deg, #26c076, #4eeb9f);
             box-shadow: 0 4px 15px#26c076;
+            transform: translateY(-2px);
         }
 
         .store-name {
@@ -126,9 +144,9 @@
         }
 
         #current-date {
-            text-align: center; 
-            margin: 0; 
-            font-size: 1.4em; 
+            text-align: center;
+            margin: 0;
+            font-size: 1.4em;
             color: #555;
             display: none;
         }
@@ -142,58 +160,175 @@
             padding-top: 10px;
             border-top: 1px dashed #777;
         }
-        .back-button {position: absolute;top: 10px;left: 15px;background: none;border: none;font-size: 3.4em;font-weight: bold;color: #777;}
+        .back-btn {
+        font-family: "kanit", sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.4em;
+        margin: 15px 0;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        position: absolute;top: 10px;left: 15px
+        }
+
+        .back-btn:hover {
+        background: linear-gradient(135deg, #2980b9, #1f5fa5);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn::before {
+        content: "←";
+        font-size: 24px;
+        }
 
 
          @media print {
-            .paymant-section, .checkout-button, .payment-button, .print-button, h2 {
-                display: none !important;
-            }
-            .store-name, .thank-you-message, #current-date {
-                display: block;
-            }
-            .back-button{
-                display: none;
-            }
-            body {
-                background-color: #fff !important;
-                margin: 0;
-                display: block; 
-                min-height: auto;
-            }
+             .paymant-section, .checkout-button, .payment-button, .print-button, h2 {
+                 display: none !important;
+             }
+             .store-name, .thank-you-message, #current-date {
+                 display: block;
+             }
+             .back-button{
+                 display: none;
+             }
+             body {
+                 background-color: #fff !important;
+                 margin: 0;
+                 display: block;
+                 min-height: auto;
+             }
 
-            .container {
-                display: block; 
-                width: 100%;
-                min-height: auto;
-            }
+             .container {
+                 display: block;
+                 width: 100%;
+                 min-height: auto;
+             }
 
-            .customization {
-                color: #333;
-            }
+             .customization {
+                 color: #333;
+             }
 
-            .table-order-section {
-                flex: none; 
-                width: 100%; 
-                padding: 0; 
-                border: none; 
-                min-height: auto;
-            }
-            .total-price {
-                border-top: 2px solid #333;
-                color: #000;
-            }
+             .table-order-section {
+                 flex: none;
+                 width: 100%;
+                 padding: 0;
+                 border: none;
+                 min-height: auto;
+             }
+             .total-price {
+                 border-top: 2px solid #333;
+                 color: #000;
+             }
+             .table-order {
+                 max-height: none; 
+                 overflow-y: visible;
+             }
+         }
+
+        /* ===== Confirm Modal Overlay ===== */
+        .confirm-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
         }
 
+        /* เปิด modal */
+        .confirm-modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ===== Confirm Box ===== */
+        .confirm-modal-inner {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 60px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            animation: popupFade 0.35s ease;
+            max-width: 420px;
+        }
+
+        .confirm-modal-inner h1 {
+            color: #ff7a00;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        /* ===== Buttons inside confirm box ===== */
+        .confirmBtn,
+        .cancleBtn {
+            display: inline-block;
+            padding: 10px 22px;
+            margin: 0 10px;
+            font-size: 1.4em;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            font-family: "Kanit", sans-serif;
+        }
+
+        .confirmBtn {
+            background: linear-gradient(135deg, #ff8c00, #ffa733);
+            color: #fff;
+            box-shadow: 0 3px 8px rgba(255, 140, 0, 0.3);
+        }
+
+        .confirmBtn:hover {
+            background: linear-gradient(135deg, #e67e00, #ff8c00);
+            transform: translateY(-2px);
+        }
+
+        .cancleBtn {
+            background: #f2f2f2;
+            color: #555;
+        }
+
+        .cancleBtn:hover {
+            background: #ddd;
+        }
+
+        /* ===== Animation ===== */
+        @keyframes popupFade {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        
+
         <%data.forEach(i=>{ %>
         <div class="table-order-section">
         <form action="/cashierbackordertotal/<%= i.TableID%>/<%= role %>" method="get">
-            <button class="back-button">⬅</button>
+            <button class="back-btn">กลับ</button>
         </form>
         <div class="store-name">ร้าน รวมมิตร SHABU</div>
         <h1>ยอดชำระ</h1>
@@ -214,7 +349,7 @@
                     <% if (k.custom && k.custom.length > 0) { %>
                         <% k.custom.forEach(l => { %>
                             <div class="customization">
-                                * <%= l.name %> 
+                                * <%= l.name %>
                                 <span class="amount">
                                     ฿ <%= l.extra %>
                                 </span>
@@ -223,32 +358,31 @@
                     <% } %>
                 <% }) %>
 
-                <!--บวกค่า service charge กับvatเพิ่ม-->
                 <% const service = j.totalprice * 0.10; %>
                 <% const vat = (j.totalprice + service) * 0.07; %>
 
                 <div class="charge">
-                    <span>ค่าบริการ 10%:</span> 
-                    <span class="amount">+ ฿ <%= service.toFixed(2) %></span> 
+                    <span>ค่าบริการ 10%:</span>
+                    <span class="amount">+ ฿ <%= service.toFixed(2) %></span>
                 </div>
 
                 <div class="charge">
                     <span>ภาษี 7%:</span>
-                    <span class="amount">+ ฿ <%= vat.toFixed(2) %></span> 
-                </div> 
+                    <span class="amount">+ ฿ <%= vat.toFixed(2) %></span>
+                </div>
 
                 <p class="total-price">ยอดสุทธิ:
                     <span style="float: right;">
                         ฿ <%= (j.totalprice + service + vat).toFixed(2) %>
                     </span>
                 </p>
-            <%})%> 
-        </div>  
+            <%})%>
+        </div>
         <div class="thank-you-message">ขอบคุณที่ใช้บริการ! โอกาสหน้าเชิญใหม่นะคะ/ครับ</div>
         <% let total = 0; %>
         <% JSON.parse(i.order).forEach(j => { %>
             <% total += j.totalprice + (j.totalprice * 10 / 100) + ((j.totalprice * 10 / 100) * 7 / 100); %>
-        <% }) %>     
+        <% }) %>
         <button class="checkout-button" id="checkout-btn-<%= i.TableID %>" disabled form="checkout-form-<%= i.TableID %>">ดำเนินการชำระเงิน</button>
         </div>
 
@@ -257,7 +391,7 @@
                 <input type="hidden" value="<%= i.TableID %>" name="tableid">
                 <input type="hidden" value="<%= total %>" name="amount">
                 <input type="hidden" name="method" id="method-input-<%= i.TableID %>">
-                
+
                 <div class="payment-options">
                     <button type="button" class="payment-button" data-method="เงินสด">เงินสด</button>
                     <button type="button" class="payment-button" data-method="บัตรเครดิต">บัตรเครดิต</button>
@@ -267,11 +401,21 @@
         </div>
     </div>
     <%})%>
+
+    <div class="confirm-modal">
+    <div class="confirm-modal-inner">
+        <h1>ยืนยันการชำระเงิน</h1>
+        <a href="" class="confirmBtn">ยืนยัน</a>
+        <a href="#" class="cancleBtn">ยกเลิก</a>
+    </div>
+    </div>
+
     <script>
         document.querySelectorAll('form[id^="checkout-form-"]').forEach(form => {
             const paymentButtons = form.querySelectorAll('.payment-button');
             const methodInput = form.querySelector('input[name="method"]');
             const checkoutBtn = document.getElementById(`checkout-btn-${form.id.split('-')[2]}`);
+
             paymentButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     paymentButtons.forEach(b => b.classList.remove('focused'));
@@ -280,10 +424,41 @@
                     checkoutBtn.disabled = false;
                 });
             });
+
             form.addEventListener('reset', () => {
                 checkoutBtn.disabled = true;
                 paymentButtons.forEach(b => b.classList.remove('focused'));
                 methodInput.value = '';
+            });
+
+            // ส่วนที่เพิ่ม: จัดการการคลิกปุ่มดำเนินการชำระเงินเพื่อแสดง Modal
+            checkoutBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+
+                const confirmModal = document.querySelector('.confirm-modal');
+                const confirmLink = confirmModal.querySelector('.confirmBtn');
+                const cancelLink = confirmModal.querySelector('.cancleBtn');
+                const tableId = form.querySelector('input[name="tableid"]').value;
+                const amount = form.querySelector('input[name="amount"]').value;
+                const method = methodInput.value; // ดึงค่า method ที่ถูกเลือก
+                const confirmationUrl = `/cashorcreadit?tableid=${tableId}&amount=${amount}&method=${method}`;
+
+                confirmLink.href = confirmationUrl;
+
+                // เปิด pop-up
+                confirmModal.classList.add('open');
+            });
+
+             // ปิด pop-up
+            document.querySelector('.cancleBtn').addEventListener('click', (event) => {
+                event.preventDefault(); // ป้องกันการเปลี่ยนหน้า
+                document.querySelector('.confirm-modal').classList.remove('open');
+            });
+
+            document.querySelector('.confirm-modal').addEventListener('click', (event) => {
+                if (event.target.classList.contains('confirm-modal')) {
+                    document.querySelector('.confirm-modal').classList.remove('open');
+                }
             });
         });
 

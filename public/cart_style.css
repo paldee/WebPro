@@ -1,199 +1,168 @@
 @import url("layout.css");
 
-/* ===== พื้นหลังหลัก ===== */
-body {
-  background: #f8fafc;
-  font-family: "Kanit", sans-serif;
-  color: var(--text);
+/* ===== GLOBAL ===== */
+:root {
+  --primary: #ff9800;
+  --accent: #3498db;
+  --danger: #e74c3c;
+  --bg: #f9fafc;
+  --card: #ffffff;
+  --text: #2d3436;
+  --muted: #6c757d;
+  --radius: 14px;
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
-/* ===== MENU LIST ===== */
+body {
+  background: var(--bg);
+  font-family: "Kanit", sans-serif;
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== MENU WRAPPER ===== */
 .menu-list {
   max-width: 1000px;
-  margin: 40px auto;
+  margin: 50px auto;
   background: var(--card);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 30px 40px;
-  transition: all 0.3s ease;
+  padding: 40px;
+  border: 1px solid #f2f2f2;
 }
 
 .menu-list h1 {
   text-align: center;
   color: var(--primary);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
 }
 
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--accent), #2b7cc4);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 12px rgba(52, 152, 219, 0.25);
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #2b7cc4, #1e609b);
+  transform: translateY(-2px);
+}
 
 /* ===== TABLE ===== */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 15px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
-th, td {
-  padding: 14px 10px;
-  text-align: center;
-  border-bottom: 1px solid #eaeaea;
-}
-
 th {
-  color: #1f1f28;
-  font-size: 17px;
-  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), #ffb84d);
+  color: #fff;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 td {
+  padding: 15px 10px;
+  text-align: center;
   background: #fff;
-  font-size: 16px;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 15px;
+  transition: background 0.25s;
+}
+
+tr:hover td {
+  background: #fff9f0;
 }
 
 /* ===== ปุ่มทั่วไป ===== */
 button {
   border: none;
-  border-radius: 8px;
-  padding: 7px 14px;
-  cursor: pointer;
-  background-color: var(--primary);
-  color: white;
-  font-weight: bold;
-  font-family: "Kanit", sans-serif;
-  transition: all 0.3s ease;
-}
-
-button:hover {
-  background-color: var(--secondary);
-  color: var(--text);
-  transform: translateY(-2px);
-}
-
-/* ===== Confirm Modal Overlay ===== */
-.confirm-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-  z-index: 999;
-}
-
-/* เปิด modal */
-.confirm-modal.open {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* ===== Confirm Box ===== */
-.confirm-modal-inner {
-  background: #fff;
-  border-radius: 20px;
-  padding: 40px 60px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  animation: popupFade 0.35s ease;
-  max-width: 420px;
-}
-
-.confirm-modal-inner h1 {
-  color: #ff7a00;
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 25px;
-}
-
-/* ===== Buttons inside confirm box ===== */
-.confirmBtn,
-.cancleBtn {
-  display: inline-block;
-  padding: 10px 22px;
-  margin: 0 10px;
-  font-size: 16px;
   border-radius: 10px;
-  text-decoration: none;
+  cursor: pointer;
+  font-family: "Kanit", sans-serif;
   font-weight: 600;
   transition: all 0.25s ease;
-  font-family: "Kanit", sans-serif;
 }
 
-.confirmBtn {
-  background: linear-gradient(135deg, #ff8c00, #ffa733);
-  color: #fff;
-  box-shadow: 0 3px 8px rgba(255, 140, 0, 0.3);
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.confirmBtn:hover {
-  background: linear-gradient(135deg, #e67e00, #ff8c00);
-  transform: translateY(-2px);
-}
-
-.cancleBtn {
-  background: #f2f2f2;
-  color: #555;
-}
-
-.cancleBtn:hover {
-  background: #ddd;
-}
-
-/* ===== Animation ===== */
-@keyframes popupFade {
-  from {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-/* ===== ปุ่มย้อนกลับ ===== */
-.back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: #fff;
-  padding: 10px 18px;
-  border-radius: 25px;
-  font-weight: 600;
-  text-decoration: none;
-  font-size: 16px;
-  margin: 15px 0;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.back-btn:hover {
-  background: linear-gradient(135deg, #2980b9, #1f5fa5);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-}
-
-.back-btn::before {
-  content: "←";
+/* ===== ปุ่มเพิ่ม/ลดจำนวน ===== */
+.decrease-qty,
+.increase-qty {
+  background: #ffe0b2;
+  color: #e67e22;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   font-size: 18px;
+  line-height: 32px;
+  font-weight: bold;
+  border: 1px solid #ffcc80;
 }
 
-/* ===== ปุ่มคำสั่งหลัก (เช่น “สั่งอาหาร” / “ดูรายการอาหาร”) ===== */
+.decrease-qty:hover,
+.increase-qty:hover {
+  background: #ffcc80;
+  transform: scale(1.05);
+}
+
+/* ===== ปุ่มแก้ไข ===== */
+.editOptionBtn {
+  background: #43a047;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(76, 175, 80, 0.25);
+}
+
+.editOptionBtn:hover {
+  background: #388e3c;
+  transform: translateY(-1px);
+}
+
+/* ===== ปุ่มลบ ===== */
+.deleteBtn {
+  background: var(--danger);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(231, 76, 60, 0.2);
+}
+
+.deleteBtn:hover {
+  background: #c0392b;
+  box-shadow: 0 5px 14px rgba(231, 76, 60, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ===== ปุ่มหลักด้านล่าง ===== */
 .buttonAction {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 24px;
-  margin-top: 40px;
+  gap: 25px;
+  margin-top: 45px;
 }
 
 .buttonAction button {
@@ -201,54 +170,300 @@ button:hover {
   color: white;
   font-size: 18px;
   font-weight: 600;
-  padding: 14px 34px;
-  border: none;
-  border-radius: 35px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  padding: 14px 38px;
+  border-radius: 40px;
+  box-shadow: 0 6px 14px rgba(255, 152, 0, 0.25);
 }
 
 .buttonAction button:hover {
   background: linear-gradient(135deg, #e67e22, #f39c12);
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* ===== ปุ่มลบเฉพาะตาราง ===== */
-.deleteBtn {
-  background: #e74c3c;
-  color: #fff;
-  border: none;
+/* ===== Confirm Modal ===== */
+.confirm-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex; justify-content: center; align-items: center;
+  opacity: 0; visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+.confirm-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.confirm-modal-inner {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease;
+  max-width: 400px;
+}
+
+.confirm-modal-inner h1 {
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.confirmBtn, .cancleBtn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 0 10px;
+  font-size: 16px;
+  border-radius: 10px;
   font-weight: 600;
-  padding: 8px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.25s;
+  text-decoration: none;
+  font-family: "Kanit", sans-serif;
 }
 
-.deleteBtn:hover {
-  background: #c0392b;
-  transform: scale(1.05);
+.confirmBtn {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+  color: #fff;
 }
+
+.confirmBtn:hover {
+  background: linear-gradient(135deg, #e67e00, #ff8c00);
+}
+
+.cancleBtn {
+  background: #f3f3f3;
+  color: #444;
+}
+
+.cancleBtn:hover {
+  background: #ddd;
+}
+
+/* ====== MODAL ปรับแต่ง OPTION ====== */
+.editModal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  background: rgba(0,0,0,0.45);
+  opacity: 0; visibility: hidden;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.editModal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-edit-inner {
+  background: #fff;
+  padding: 30px 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  width: 420px;
+  animation: fadeUp 0.3s ease;
+  text-align: center;
+}
+
+.modal-edit-inner h2 {
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* ====== LIST ตัวเลือก ====== */
+.custom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* ใช้ label แทน radio/checkbox แถบ */
+.option-radio,
+.option-check {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* hover effect */
+.option-radio:hover,
+.option-check:hover {
+  border-color: var(--primary);
+  background: #fff9f0;
+}
+
+/* แถบที่ถูกเลือก (active) */
+.option-radio.active,
+.option-check.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(255, 152, 0, 0.25);
+}
+
+/* ซ่อน input ดั้งเดิม */
+.option-radio input[type="radio"],
+.option-check input[type="checkbox"] {
+  display: none;
+}
+
+/* ====== MODAL ปรับแต่ง OPTION ====== */
+.editModal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  background: rgba(0,0,0,0.45);
+  opacity: 0; visibility: hidden;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.editModal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-edit-inner {
+  background: #fff;
+  padding: 30px 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  width: 420px;
+  animation: fadeUp 0.3s ease;
+  text-align: center;
+}
+
+.modal-edit-inner h2 {
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* ====== LIST ตัวเลือก ====== */
+.custom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* ====== ตัวเลือก (แถบเลือก) ====== */
+.option-radio,
+.option-check {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #333;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Hover */
+.option-radio:hover,
+.option-check:hover {
+  border-color: var(--primary);
+  background: #fff8ec;
+}
+
+/* Active (เมื่อเลือกแล้ว) */
+.option-radio.active,
+.option-check.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(255, 152, 0, 0.25);
+}
+
+/* ซ่อน input */
+.option-radio input,
+.option-check input {
+  display: none;
+}
+
+/* ====== ปุ่มบันทึก / ปิด ====== */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+/* ปรับข้อความใน span */
+.option-radio span,
+.option-check span {
+  flex: 1;
+  text-align: left;
+}
+
+.modal-actions button {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 0;
+  transition: 0.25s;
+  border: none;
+  cursor: pointer;
+}
+
+/* ปุ่มบันทึก */
+.modal-actions .saveEditBtn {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+}
+
+.modal-actions .saveEditBtn:hover {
+  background: #ff7b00;
+}
+
+/* ปุ่มปิด */
+.modal-actions .closeModalBtn {
+  background: #1e1e1e;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal-actions .closeModalBtn:hover {
+  background: #000;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .menu-list {
-    padding: 20px;
-  }
-
-  th, td {
-    font-size: 14px;
-    padding: 8px;
-  }
-
-  .buttonAction {
-    flex-direction: column;
-  }
-
-  .buttonAction button {
-    width: 100%;
-    max-width: 250px;
-  }
+  .menu-list { padding: 20px; }
+  th, td { font-size: 13px; padding: 8px; }
+  .buttonAction { flex-direction: column; gap: 15px; }
+  .buttonAction button { width: 90%; max-width: 250px; }
+  .modal-edit-inner { width: 90%; padding: 25px; }
 }

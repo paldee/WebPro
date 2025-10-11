@@ -30,27 +30,37 @@
                 </a>
                 <div class="modal-add">
                         <div class="modal-add-inner">
-                            <h1> <%= menu.Name %></h1>
-                            <input type="hidden" value="<%= menu.MenuItemID %>" name="menu_id" class="menu_id">
-                            <input type="hidden" value="<%= menu.Name %>" id="menuName">
+                        <h1><%= menu.Name %></h1>
+                        <input type="hidden" value="<%= menu.MenuItemID %>" name="menu_id" class="menu_id">
+                        <input type="hidden" value="<%= menu.Name %>" id="menuName">
+
+                        <div class="custom-options">
                             <% custom_data.forEach((custom) => { %>
-                                <% if (custom.MenuItemID == menu.MenuItemID){ %>
-                                    <% if (custom.IsRequired == 1) { %>
-                                        <p><input type="radio" name="<%= menu.Name %>" value="<%= custom.CustomizationID %>"><%= custom.Description %> +<%= custom.ExtraPrice %> บาท</p>
-                                    <% } else {%>
-                                        <p><input type="checkbox" name="<%= menu.Name %>" value="<%= custom.CustomizationID %>"><%= custom.Description %> +<%= custom.ExtraPrice %> บาท</p>
+                            <% if (custom.MenuItemID == menu.MenuItemID) { %>
+                                <label class="option-card">
+                                <input 
+                                    type="<%= custom.IsRequired == 1 ? 'radio' : 'checkbox' %>" 
+                                    name="custom_<%= menu.MenuItemID %>"
+                                    value="<%= custom.CustomizationID %>">
+                                <div class="option-content">
+                                    <span class="option-title"><%= custom.Description %></span>
+                                    <% if (custom.ExtraPrice > 0) { %>
+                                    <span class="option-price">+<%= custom.ExtraPrice %> บาท</span>
                                     <% } %>
-                                <% } %>
+                                </div>
+                                </label>
+                            <% } %>
                             <% }); %>
-                            <div class="amount">
-                                <button class="decrement-btn" type="button">-</button>
-                                <input type="text" value="1" class="quantity" name="quantity">
-                                <button class="increment-btn" type="button">+</button>
-                            </div>
-                            <!-- <a href="/addToCart/<%= menu.MenuItemID %>" class="addToCart" >Add</a> -->
-                            <button class="addToCart" type="button" >เพิ่ม</button>
-                            <button class="closeModal-add" type="button">ปิด</button>
-                            <!-- <a href="" class="closeModal-add">Close Modal</a> -->
+                        </div>
+
+                        <div class="amount">
+                            <button class="decrement-btn" type="button">−</button>
+                            <input type="text" value="1" class="quantity" name="quantity">
+                            <button class="increment-btn" type="button">+</button>
+                        </div>
+
+                        <button class="addToCart" type="button">เพิ่ม</button>
+                        <button class="closeModal-add" type="button">ปิด</button>
                         </div>
                 </div>
             <% }) %>
