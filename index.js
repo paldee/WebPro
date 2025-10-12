@@ -449,9 +449,6 @@ app.get('/qrcode', (req,res) => {
     res.render('qrcode');
 })
 //หน้าขอบคุณ
-// ในไฟล์ index.js
-
-// อัปเกรด Route นี้
 app.get('/thank', (req, res) => {
     const { TableID, method } = req.query
     if (TableID) {
@@ -729,7 +726,7 @@ app.get('/casheirbackorder/:id/:role', function (req, res) {
 })
 
 
-// ไปqr (เวอร์ชันอัปเดตสำหรับทุกคน)
+// ไปqr
 app.get('/qrcode/:id/:role', (req, res) => {
     const { id, role } = req.params;
     const query = `

@@ -435,13 +435,13 @@
             checkoutBtn.addEventListener('click', (event) => {
                 event.preventDefault();
 
-                const confirmModal = document.querySelector('.confirm-modal');
-                const confirmLink = confirmModal.querySelector('.confirmBtn');
-                const cancelLink = confirmModal.querySelector('.cancleBtn');
-                const tableId = form.querySelector('input[name="tableid"]').value;
-                const amount = form.querySelector('input[name="amount"]').value;
-                const method = methodInput.value; // ดึงค่า method ที่ถูกเลือก
-                const confirmationUrl = `/cashorcreadit?tableid=${tableId}&amount=${amount}&method=${method}`;
+                const confirmModal = document.querySelector('.confirm-modal')
+                const confirmLink = confirmModal.querySelector('.confirmBtn')
+                const cancelLink = confirmModal.querySelector('.cancleBtn')
+                const tableId = form.querySelector('input[name="tableid"]').value
+                const amount = form.querySelector('input[name="amount"]').value
+                const method = methodInput.value
+                const confirmationUrl = `/cashorcreadit?tableid=${tableId}&amount=${amount}&method=${method}`
 
                 confirmLink.href = confirmationUrl;
 
