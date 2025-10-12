@@ -98,50 +98,6 @@ function getTable(tableId) {
     });
 }
 
-// หน้าสั่งอาหารหลังกดเริ่มสั่งอาหาร
-app.get('/category/:id', (req, res) => {
-    //แสดงหมวดหมู่ตามตาราง categories
-    let cat_id = req.params.id;
-    const tableData = req.session.tableId
-    const cat_sqlc = `SELECT * FROM Categories;`;
-    const menu_sqlc = `SELECT * FROM MenuItems WHERE CategoryID = ?;`;
-    const custom_sqlc = `SELECT * FROM menuitems
-                        JOIN menuitemcustomization
-                        USING (MenuItemID)
-                        JOIN customizationoptions
-                        USING (CustomizationID)
-                        ORDER BY CustomizationID;`;
-    if(!req.session.finalCart) req.session.finalCart = [];
-    let finalCartLength = req.session.finalCart.length;
-    db.all(cat_sqlc, (err, categories) => {
-        if (err) {
-            return console.error(err.message);
-        }
-        db.all(menu_sqlc, [cat_id], (err, menu) => {
-            if (err) return console.log(err.message);
-            // res.render('menu_page',
-            //     {cat_data : categories,
-            //     menu_data : menu}
-            // );
-            db.all(custom_sqlc, (err, custom) => {
-                if (err) return console.error(err.message);
-                // console.log(categories);
-                // console.log(menu);
-                // console.log(custom);
-                res.render('menu_page', {
-                    table: tableData,
-                    cat_data: categories,
-                    menu_data: menu,
-                    custom_data: custom,
-                    lengthCart : finalCartLength
-                }
-                )
-            });
-        });
-    });
-});
-
-
 app.get('/customizeOption', (req, res) => {
     const sqlc = `SELECT * FROM CustomizationOptions;`;
     db.all(sqlc, (err, rows) => {
@@ -149,7 +105,6 @@ app.get('/customizeOption', (req, res) => {
         res.json(rows);
     })
 });
-
 
 app.post('/addToCart', (req, res) => {
     const { menu_id, quantity, optionMenu, addOn } = req.body;
@@ -223,7 +178,7 @@ app.post('/addToCart', (req, res) => {
                     menu.option = option[index];
                     menu.addon = addon[index];
 
-                    let extraOption = menu.option.extraPrice;
+                    let extraOption = menu.option?.extraPrice??0;
                     let extraAddon = 0;
                     if (menu.addon) {
                         menu.addon.extraPrice.forEach((ex) => extraAddon += ex);
@@ -440,14 +395,7 @@ app.get('/checkOrder', (req, res) => {
     console.log(req.session.orderCount);
     res.json(req.session.orderCount);
 });
-//หน้าชำระเงิน
-app.get('/payment', (req, res) => {
-    res.render('payment');
-})
-//หน้า qr จ่ายเงิน
-app.get('/qrcode', (req,res) => {
-    res.render('qrcode');
-})
+
 //หน้าขอบคุณ
 app.get('/thank', (req, res) => {
     const { TableID, method } = req.query
